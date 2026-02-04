@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url('https://imgur.com/a/poebJ6Y') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255, 192, 203, 0.6); /* soft pink overlay */
+        padding: 40px;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 3em;
+        color: #fff;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 5px #000;
+    }
+
+    .btn {
+        font-size: 2em;
+        padding: 15px 40px;
+        margin: 10px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .yes-btn {
+        background-color: #ff1493; /* deep pink */
+        color: white;
+    }
+
+    .no-btn {
+        background-color: #1e90ff; /* dodger blue */
+        color: white;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Would you be my Valentine?</h1>
+    <button class="btn yes-btn" id="yesBtn">Yes 💖</button>
+    <button class="btn no-btn" id="noBtn">No 💔</button>
+</div>
+
+<script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    let noClicks = 0;
+
+    // WhatsApp link
+    const whatsappNumber = "+263782583119"; // include country code e.g. 15551234567
+    const whatsappMessage = "Yes, I will be your Valentine!";
+    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    yesBtn.addEventListener('click', () => {
+        window.open(whatsappLink, "_blank");
+    });
+
+    noBtn.addEventListener('click', () => {
+        noClicks++;
+        // Shrink no button
+        let newNoScale = Math.max(0, 1 - 0.15 * noClicks);
+        noBtn.style.transform = `scale(${newNoScale})`;
+        // Grow yes button
+        let newYesScale = 1 + 0.1 * noClicks;
+        yesBtn.style.transform = `scale(${newYesScale})`;
+
+        if(noClicks >= 5) {
+            noBtn.style.display = "none";
+            yesBtn.style.transform = "scale(2)"; // biggest yes
+        }
+    });
+</script>
+</body>
+</html>
